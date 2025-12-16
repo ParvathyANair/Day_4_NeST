@@ -1,0 +1,28 @@
+<!--<div class="card" style="width: 18rem;"*ngFor="let item of repeat;let i=index">
+  <img src="https://images.pexels.com/photos/459225/pexels-photo-459225.jpeg?cs=srgb&dl=daylight-environment-forest-459225.jpg&fm=jpg" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Scenary</h5>
+    <p class="card-text">beautiful.</p>
+    <a href="#" class="btn btn-primary">click her</a>
+  </div>
+</div>-->
+<div class="product-container">
+  <div class="row">
+    @for (item of products; track item.id) {
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="card h-100 product-card">
+        <div class="img-wrapper">
+          <img [src]="item.thumbnail" class="card-img-top" alt="{{item.title}}">
+        </div>
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-truncate" title="{{item.title}}">{{item.title}}</h5>
+          <p class="card-text fw-bold text-primary">${{item.price}}</p>
+          <div class="mt-auto">
+            <a [routerLink]="['/single-listview', item.id]" class="btn btn-dark w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
